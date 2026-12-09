@@ -1,0 +1,30 @@
+# systemd unit for running the site on a plain Linux server (without Docker).
+# Assumes the project is at /srv/veena-site, built, with server/.env filled in,
+# and a "veena" system user that owns server/data.
+#
+#   sudo cp deploy/veena-site.service /etc/systemd/system/
+#   sudo systemctl enable --now veena-site
+#   journalctl -u veena-site -f          (logs)
+
+[Unit]
+Description=Veena Flexible Pack website
+After=network.target
+
+[Service]
+Type=simple
+User=veena
+WorkingDirectory=/srv/veena-site/server
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning --env-file=.env src/index.ts
+Restart=always
+RestartSec=3
+
+# The app only needs to write to its data folder.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/veena-site/server/data
+
+[Install]
+WantedBy=multi-user.target

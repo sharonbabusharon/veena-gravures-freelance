@@ -1,0 +1,10 @@
+**/node_modules
+client/dist
+client/dist-ssr
+server/data
+**/.env
+**/.env.*
+!**/.env.example
+.claude
+.git
+*.log

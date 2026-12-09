@@ -1,0 +1,98 @@
+<!doctype html>
+<!--
+  The picture shown when a page is shared (WhatsApp, LinkedIn, email).
+  scripts/optimise_images.py screenshots this page at 1200 x 630 with Edge or
+  Chrome and saves it as public/media/share.jpg. It leaves out the company
+  name, which is still to be confirmed; previews show the site name beside it.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face {
+        font-family: 'Bodoni Moda';
+        src: url('../node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2') format('woff2');
+        font-weight: 400 900;
+      }
+      @font-face {
+        font-family: 'Archivo';
+        src: url('../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2');
+        font-weight: 100 900;
+        font-stretch: 62% 125%;
+      }
+      * { margin: 0; box-sizing: border-box; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        background: #eef0f3;
+        color: #0e1433;
+        font-family: 'Archivo', sans-serif;
+        display: grid;
+        grid-template-rows: 44px 1fr;
+        -webkit-font-smoothing: antialiased;
+      }
+      .label {
+        font-stretch: 125%;
+        font-weight: 600;
+        font-size: 13px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .strip {
+        background: #0e1433;
+        color: rgb(238 240 243 / 0.85);
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 0 56px;
+      }
+      .patches { display: flex; gap: 4px; }
+      .patches span { width: 13px; height: 13px; }
+      .strip strong { color: #eef0f3; font-weight: 600; }
+      main { display: grid; grid-template-columns: 1fr 430px; min-height: 0; }
+      .copy { padding: 52px 56px 50px; display: flex; flex-direction: column; justify-content: space-between; }
+      .group { display: flex; align-items: center; gap: 16px; color: #586074; }
+      .group img { width: 58px; height: 58px; object-fit: contain; }
+      .heading { position: relative; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 82px; line-height: 0.98; letter-spacing: -0.015em; }
+      .heading span { display: block; }
+      /* The colour plates, caught just before they land in register. */
+      .plate { position: absolute; inset: 0; mix-blend-mode: multiply; opacity: 0.85; }
+      .plate.y { color: #ffd400; transform: translate(-3px, 4px); }
+      .plate.m { color: #e6007e; transform: translate(3px, 2px); }
+      .plate.c { color: #00a0e3; transform: translate(-4px, -2px); }
+      .key { position: relative; }
+      .footer { display: flex; align-items: center; gap: 14px; color: #586074; }
+      .footer svg { width: 22px; height: 22px; color: #e31e26; }
+      figure { position: relative; overflow: hidden; background: #e2e5eb; }
+      figure img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+    </style>
+  </head>
+  <body>
+    <div class="strip">
+      <div class="patches">
+        <span style="background: #00a0e3"></span><span style="background: #e6007e"></span><span style="background: #ffd400"></span><span style="background: #2e3192"></span><span style="background: #e31e26"></span>
+      </div>
+      <p class="label">Manufacturer for brands &amp; businesses · <strong>Bulk orders only</strong></p>
+    </div>
+    <main>
+      <div class="copy">
+        <div class="group">
+          <img src="../public/brand/veena-group-logo.png" alt="" />
+          <p class="label">Veena Group</p>
+        </div>
+        <h1 class="heading">
+          <div class="plate y"><span>Packaging,</span><span>printed in</span><span>perfect register.</span></div>
+          <div class="plate m"><span>Packaging,</span><span>printed in</span><span>perfect register.</span></div>
+          <div class="plate c"><span>Packaging,</span><span>printed in</span><span>perfect register.</span></div>
+          <div class="key"><span>Packaging,</span><span>printed in</span><span>perfect register.</span></div>
+        </h1>
+        <div class="footer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="6.5" /><path d="M12 1.5v21M1.5 12h21" />
+          </svg>
+          <p class="label">Rotogravure printing &amp; flexible packaging</p>
+        </div>
+      </div>
+      <figure><img src="../public/media/material_reels-1200.jpg" alt="" /></figure>
+    </main>
+  </body>
+</html>

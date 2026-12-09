@@ -1,0 +1,15 @@
+# Compose settings such as SITE_DOMAIN (server secrets are in server/.env, ignored there)
+.env
+
+# Dependencies, wherever they are installed
+node_modules/
+
+# Personal editor and assistant settings
+.claude/settings.local.json
+.idea/
+.vscode/
+
+# Logs and OS files
+*.log
+Thumbs.db
+.DS_Store

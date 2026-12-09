@@ -1,0 +1,42 @@
+# The site behind Caddy, which gets and renews the HTTPS certificate itself.
+#
+# On the server, with Docker installed and the domain's DNS pointing at it:
+#   1. cp server/.env.example server/.env   and fill in the production values
+#   2. set SITE_DOMAIN below (or in a .env file next to this one)
+#   3. docker compose up -d --build
+#   4. docker compose exec app npm run admin -- create sales@example.com "Sales team"
+
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: server/.env
+    environment:
+      NODE_ENV: production
+      PORT: 8080
+      DATA_DIR: /data
+      TRUST_PROXY: 1
+    volumes:
+      - site-data:/data
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?Set SITE_DOMAIN to the site's domain, e.g. www.example.com}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  # Database, enquiry attachments and backups. Never delete this volume.
+  site-data:
+  caddy-data:
+  caddy-config:

@@ -1,0 +1,18 @@
+# Caddy in front of the site: HTTPS certificates (obtained and renewed
+# automatically), HTTP/2 and HTTP/3, and compression for anything the app
+# has not already compressed.
+#
+# SITE_DOMAIN: the address visitors use, e.g. www.example.com
+# UPSTREAM:    where the app listens; app:8080 in Docker, localhost:5181 on a plain server
+
+{$SITE_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy {$UPSTREAM:app:8080}
+}
+
+# Send the other form of the domain to the main one. For a site on
+# www.example.com, uncomment and set the bare domain here:
+#
+# example.com {
+# 	redir https://{$SITE_DOMAIN}{uri} permanent
+# }
